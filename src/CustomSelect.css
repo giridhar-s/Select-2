@@ -1,0 +1,347 @@
+/* ===== CustomSelect & CustomMultiSelect Styles ===== */
+
+/* --- CSS Variables --- */
+.custom-select-wrapper {
+    /* Default values */
+    --cs-bg: #ffffff;
+    --cs-border: #d1d5db;
+    --cs-border-focus: #2684ff;
+    --cs-text: #1f2937;
+    --cs-text-muted: #9ca3af;
+    --cs-item-hover: #f3f4f6;
+    --cs-item-selected: #2684ff;
+    --cs-item-selected-text: #ffffff;
+    --cs-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --cs-radius: 8px;
+    --cs-chip-bg: #eff6ff;
+    --cs-chip-text: #1e40af;
+    --cs-transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Dynamic props placeholders */
+    --cs-item-bg: transparent;
+    --cs-font-size: 14px;
+    --cs-icon-size: 20px;
+    --cs-separator-size: 20px;
+    --cs-trigger-height: 42px;
+    --cs-wrapper-width: 100%;
+
+    position: relative;
+    width: var(--cs-wrapper-width);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: var(--cs-font-size);
+    color: var(--cs-text);
+}
+
+/* --- Trigger (the clickable select box) --- */
+.custom-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--cs-trigger-height);
+    max-height: var(--cs-trigger-height);
+    padding: 4px 12px;
+    background: var(--cs-bg);
+    border: 1.5px solid var(--cs-border);
+    border-radius: var(--cs-radius);
+    cursor: pointer;
+    transition: all var(--cs-transition);
+    user-select: none;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.custom-select-trigger:hover {
+    border-color: #94a3b8;
+}
+
+.custom-select-wrapper.is-open .custom-select-trigger,
+.custom-select-trigger:focus-within {
+    border-color: var(--cs-border-focus);
+    box-shadow: 0 0 0 3px rgba(38, 132, 255, 0.15);
+}
+
+.custom-select-wrapper.is-disabled .custom-select-trigger {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: #f9fafb;
+}
+
+.custom-select-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    height: 100%;
+}
+
+.custom-select-search-inline {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: inherit;
+    font-family: inherit;
+    color: var(--cs-text);
+    padding: 0;
+    margin: 0;
+}
+
+.custom-select-trigger-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.custom-select-placeholder {
+    color: var(--cs-text-muted);
+}
+
+/* --- Actions Area --- */
+.custom-select-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    margin-left: 8px;
+}
+
+.custom-select-separator {
+    width: 1.5px;
+    height: var(--cs-separator-size);
+    background-color: var(--cs-border);
+    margin: 0 4px;
+}
+
+/* --- Icons --- */
+.custom-select-icon {
+    font-size: var(--cs-icon-size) !important;
+}
+
+.custom-select-icon-xs {
+    font-size: calc(var(--cs-icon-size) * 0.75) !important;
+}
+
+.custom-select-chevron {
+    font-size: var(--cs-icon-size) !important;
+    color: var(--cs-text-muted);
+    transition: transform var(--cs-transition);
+}
+
+.custom-select-wrapper.is-open .custom-select-chevron {
+    transform: rotate(180deg);
+}
+
+/* --- Clear button --- */
+.custom-select-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    color: var(--cs-text-muted);
+    cursor: pointer;
+    border-radius: 50%;
+    padding: 2px;
+    transition: all var(--cs-transition);
+}
+
+.custom-select-clear:hover {
+    color: #ef4444;
+    background: #fee2e2;
+}
+
+/* --- Dropdown panel --- */
+.custom-select-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: var(--cs-bg);
+    border: 1px solid var(--cs-border);
+    border-radius: var(--cs-radius);
+    box-shadow: var(--cs-shadow);
+    overflow: hidden;
+    transform-origin: top;
+    animation: csDropdownScaleIn 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes csDropdownScaleIn {
+    from {
+        opacity: 0;
+        transform: scaleY(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+/* --- Search input --- */
+.custom-select-search-wrap {
+    padding: 10px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.custom-select-search {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: inherit;
+    font-family: inherit;
+    color: var(--cs-text);
+    background: #ffffff;
+    outline: none;
+    transition: all var(--cs-transition);
+    box-sizing: border-box;
+}
+
+.custom-select-search:focus {
+    border-color: var(--cs-border-focus);
+    box-shadow: 0 0 0 3px rgba(38, 132, 255, 0.1);
+}
+
+/* --- Virtual scroll container --- */
+.custom-select-list-container {
+    overflow-y: auto;
+}
+
+/* Scrollbar styling */
+.custom-select-list-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-select-list-container::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.custom-select-list-container::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.custom-select-list-inner {
+    width: 100%;
+    position: relative;
+}
+
+/* --- Option item --- */
+.custom-select-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    cursor: pointer;
+    transition: background var(--cs-transition);
+    box-sizing: border-box;
+    background-color: var(--cs-item-bg);
+}
+
+.custom-select-item:hover,
+.custom-select-item.is-highlighted {
+    background-color: var(--cs-item-hover);
+}
+
+.custom-select-item.is-selected {
+    background-color: var(--cs-item-selected);
+    color: var(--cs-item-selected-text);
+}
+
+.select-all-item {
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* --- Multi-select checkbox indicator --- */
+.custom-select-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    color: var(--cs-text-muted);
+}
+
+.custom-select-item.is-selected .custom-select-checkbox,
+.checkbox-icon-active {
+    color: inherit;
+}
+
+.custom-select-item.is-selected .checkbox-icon-active {
+    color: var(--cs-item-selected-text);
+}
+
+.checkbox-icon-active {
+    color: var(--cs-border-focus);
+}
+
+/* --- Chips (multi-select trigger) --- */
+.custom-select-chips {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.custom-select-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    background: var(--cs-chip-bg);
+    color: var(--cs-chip-text);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.custom-select-chip-label {
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.custom-select-chip-remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+    opacity: 0.7;
+    transition: opacity var(--cs-transition);
+}
+
+.custom-select-chip-remove:hover {
+    opacity: 1;
+}
+
+.custom-select-ellipsis {
+    color: var(--cs-text-muted);
+    font-weight: bold;
+    padding: 0 4px;
+}
+
+/* --- No results --- */
+.custom-select-no-results {
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--cs-text-muted);
+}
+
+.custom-select-item-label {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
